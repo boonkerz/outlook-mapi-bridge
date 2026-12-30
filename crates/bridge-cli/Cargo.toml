@@ -1,0 +1,17 @@
+[package]
+name = "bridge-cli"
+description = "outlook-bridge.exe: opens a mail draft with attachments in the new Outlook"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "outlook-bridge"
+path = "src/main.rs"
+
+[dependencies]
+bridge-core.workspace = true
+
+[lints]
+workspace = true

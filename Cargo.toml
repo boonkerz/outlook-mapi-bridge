@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/eml-builder",
+    "crates/outlook-launcher",
+    "crates/bridge-core",
+    "crates/bridge-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+
+[workspace.dependencies]
+eml-builder = { path = "crates/eml-builder" }
+outlook-launcher = { path = "crates/outlook-launcher" }
+bridge-core = { path = "crates/bridge-core" }
+getrandom = "0.4"
+windows = "0.101"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

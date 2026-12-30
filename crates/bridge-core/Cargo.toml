@@ -1,0 +1,15 @@
+[package]
+name = "bridge-core"
+description = "Application logic of the Outlook MAPI Bridge: validate a request, write the draft, open it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+eml-builder.workspace = true
+outlook-launcher.workspace = true
+getrandom.workspace = true
+
+[lints]
+workspace = true
