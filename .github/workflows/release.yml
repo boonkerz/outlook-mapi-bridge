@@ -1,0 +1,63 @@
+name: Release
+
+# Pushing a tag such as v0.1.0 builds both executables and publishes them as a
+# GitHub release. Tags with a hyphen (v0.2.0-rc1) become pre-releases.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            arch: x64
+          - target: i686-pc-windows-msvc
+            arch: x86
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+      - run: cargo test --workspace --locked
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Name the executable after its architecture
+        shell: bash
+        run: cp "target/${{ matrix.target }}/release/outlook-bridge.exe" "outlook-bridge-${{ matrix.arch }}.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: outlook-bridge-${{ matrix.arch }}
+          path: outlook-bridge-${{ matrix.arch }}.exe
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd dist
+          sha256sum *.exe > SHA256SUMS.txt
+          prerelease=""
+          case "$TAG" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$TAG" *.exe SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$TAG" \
+            --generate-notes \
+            $prerelease

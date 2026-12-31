@@ -12,6 +12,11 @@ Entwurf. Gesendet wird nur vom Benutzer selbst.
 Ob das neue Outlook die Datei zuverlässig als Entwurf öffnet, ist noch nicht
 auf einem echten System bestätigt.
 
+## Download
+
+Fertige Programme für x64 und x86 liegen unter
+[Releases](https://github.com/boonkerz/outlook-mapi-bridge/releases).
+
 ## Benutzung
 
 ```
